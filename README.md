@@ -25,10 +25,9 @@ This project focuses on clean UI, responsive layouts, and a scalable front-end s
 
 ## 📁 Project Structure
 src/
-├── components/
-├── assets/
-├── styles/
-└── App.js / index.html
+├── css/style.css
+├── index.html
+└── js / main.js
 
 
 ---
