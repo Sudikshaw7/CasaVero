@@ -4,788 +4,1590 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CasaVero</title>
+  <title>CasaVero | Premium Furniture</title>
+  <meta name="description"
+    content="CasaVero -Premium furniture for modern living. Discover timeless designs crafted for your home." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #1C1209;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --white: #FFFFFF;
+      --off-white: #FAFAF8;
+      --bg-warm: #F9F5F0;
+      --bg-blush: #FBF0E8;
+      --dark: #1A1008;
+      --brown: #3D2B1A;
+      --text: #1C1209;
+      --text-mid: #5A4A38;
+      --text-light: #9A8878;
+      --orange: #E8600A;
+      --orange2: #F06A10;
+      --border: rgba(60, 40, 20, 0.1);
+      --border2: rgba(60, 40, 20, 0.06);
+      --r: 10px;
+      --r2: 16px;
+      --max: 1160px;
+      --pad: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--off-white);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--brown);
+      border-radius: 10px;
+    }
+
+    /* ── NAV ──────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.9rem var(--pad);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+      flex: 1;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-mid);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links .arr {
+      font-size: 0.65rem;
+      opacity: 0.6;
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: #fff;
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+      transition: background 0.25s, transform 0.2s;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange2);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: auto;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      display: block;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 1rem var(--pad) 1.5rem;
+      border-top: 1px solid var(--border2);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 0.7rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .mobile-menu .mob-cta {
+      margin-top: 1rem;
+      background: var(--orange);
+      color: #fff;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── HERO ─────────────────────────────── */
+    .hero {
+      position: relative;
+      margin-top: 55px;
+      width: 100%;
+      aspect-ratio: 16/6.5;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        aspect-ratio: 4/3;
+        margin-top: 52px;
+      }
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero-img img {
+      transform: scale(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 6, 2, 0.75) 0%, rgba(12, 6, 2, 0.18) 50%, transparent 100%);
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 3rem;
+      z-index: 2;
+      max-width: 520px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 96, 10, 0.92);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── TAGLINE ──────────────────────────── */
+    .tagline-section {
+      padding: 4.5rem var(--pad) 4rem;
+      max-width: var(--max);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .tagline-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 680px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+    }
+
+    .inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      vertical-align: middle;
+      margin: 0 0.3rem;
+      position: relative;
+      top: -2px;
+      background: var(--bg-warm);
+      font-size: 1.2rem;
+    }
+
+    /* ── COLLECTION ───────────────────────── */
+    .collection-section {
+      padding: 0 var(--pad) 5rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .col-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .col-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .col-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      text-align: right;
+      max-width: 200px;
+      padding-top: 0.3rem;
+    }
+
+    .product-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--white);
+      cursor: pointer;
+      transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 28px rgba(60, 40, 20, 0.1);
+      transform: translateY(-3px);
+      border-color: rgba(60, 40, 20, 0.2);
+    }
+
+    .pc-img {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--r);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-warm);
+    }
+
+    .pc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .pc-img img {
+      transform: scale(1.08);
+    }
+
+    .pc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pc-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pc-sub {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      line-height: 1.4;
+      margin-bottom: 0.45rem;
+    }
+
+    .pc-price {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .p-new {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .p-old {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+
+    .pc-add {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+
+    .pc-add:hover {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    /* ── FEATURED ─────────────────────────── */
+    .featured-section {
+      background: var(--bg-blush);
+      padding: 3.5rem var(--pad) 0;
+    }
+
+    .feat-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .feat-pill {
+      display: inline-block;
+      border: 1px solid rgba(60, 40, 20, 0.15);
+      border-radius: 50px;
+      padding: 0.28rem 0.95rem;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 0.9rem;
+    }
+
+    .feat-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .feat-product {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .feat-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(60, 30, 10, 0.2));
+      transition: transform 0.5s;
+    }
+
+    .feat-img:hover {
+      transform: scale(1.02) translateY(-4px);
+    }
+
+    .feat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-top: 1px solid rgba(60, 40, 20, 0.1);
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .feat-desc {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      max-width: 340px;
+    }
+
+    .feat-price-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feat-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      padding: 0.72rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-orange:hover {
+      background: var(--orange2);
+      transform: translateY(-1px);
+    }
+
+    /* ── TESTIMONIALS ─────────────────────── */
+    .testimonials-section {
+      padding: 5rem var(--pad);
+      max-width: var(--max);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .test-pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.28rem 1rem;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 0.9rem;
+    }
+
+    .test-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      text-align: left;
+      align-items: start;
+    }
+
+    .test-people {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .person:hover,
+    .person.active {
+      background: var(--bg-warm);
+    }
+
+    .person-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--orange);
+      background: var(--bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .person-av.green {
+      border-color: #4A9B6A;
+    }
+
+    .person-av.blue {
+      border-color: #4A6A9B;
+    }
+
+    .person-av.red {
+      border-color: #c94040;
+    }
+
+    .person-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .person-role {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 0.1rem;
+    }
+
+    .test-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+      padding: 1.1rem 1.2rem;
+      border-left: 2px solid var(--orange);
+      margin-left: 0.5rem;
+    }
+
+    .test-right {}
+
+    .test-img-wrap {
+      position: relative;
+      border-radius: var(--r2);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .test-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .test-product-chip {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--r);
+      padding: 0.65rem 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .chip-icon {
+      font-size: 1.1rem;
+    }
+
+    .chip-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chip-price {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.1rem;
+    }
+
+    .cp-new {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .cp-old {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+
+    /* ── PREMIUM COLLECTION ───────────────── */
+    .premium-section {
+      padding: 1rem var(--pad) 6rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .prem-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .prem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .prem-card {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .prem-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .prem-img {
+      border-radius: var(--r2);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--bg-warm);
+      margin-bottom: 0.75rem;
+    }
+
+    .prem-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .prem-card:hover .prem-img img {
+      transform: scale(1.06);
+    }
+
+    .prem-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .prem-sub {
+      font-size: 0.73rem;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ───────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 3.5rem var(--pad) 0;
+    }
+
+    .footer-top {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .f-logo-icon {
+      color: var(--orange);
+      font-size: 1rem;
+    }
+
+    .f-logo-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-cols-row {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col ul a {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: #fff;
+    }
+
+    .footer-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .footer-partner-text {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-align: right;
+      max-width: 210px;
+      line-height: 1.6;
+    }
+
+    .footer-copyright {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: right;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-copyright span {
+      font-size: 0.95rem;
+      font-weight: 300;
+      font-family: 'DM Sans', sans-serif;
+      color: rgba(255, 255, 255, 0.45);
+      display: block;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .footer-social a {
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.4);
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      align-items: center;
+    }
+
+    .footer-sofa-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-sofa-wrap img {
+      width: 120px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: var(--r);
+      flex-shrink: 0;
+    }
+
+    .footer-sofa-text p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.55);
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+    }
+
+    .footer-sofa-text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .footer-newsletter p {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nl-form input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      padding: 0.65rem 1.1rem;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .nl-form input::placeholder {
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.1em;
+    }
+
+    .nl-form input:focus {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .nl-form button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.65rem 1.3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s;
+    }
+
+    .nl-form button:hover {
+      background: var(--orange2);
+    }
+
+    /* ── SCROLL ANIMATIONS ────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up.d1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-up.d2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-up.d3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ── RESPONSIVE ───────────────────────── */
+    @media (max-width: 960px) {
+      .product-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .prem-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-right-col {
+        align-items: flex-start;
+      }
+
+      .footer-partner-text,
+      .footer-copyright {
+        text-align: left;
+      }
+
+      .footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .prem-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-cols-row {
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+
+      .hero-content {
+        left: 1.5rem;
+        bottom: 1.5rem;
+      }
+
+      .feat-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .col-sub {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- CURSOR -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursorFollower"></div>
-
-  <!-- LOADER -->
-  <div class="loader" id="loader">
-    <div class="loader-inner">
-      <span class="loader-brand">CasaVero</span>
-      <div class="loader-bar">
-        <div class="loader-fill" id="loaderFill"></div>
-      </div>
-      <span class="loader-pct" id="loaderPct">0%</span>
-    </div>
-  </div>
-
   <!-- NAV -->
   <nav id="nav">
     <div class="nav-inner">
-      <a href="#" class="logo">
-        <span class="logo-icon">✦</span>
-        <span>CasaVero</span>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#collection" class="nav-link" data-scroll>Collection</a></li>
-        <li><a href="#featured" class="nav-link" data-scroll>Featured</a></li>
-        <li><a href="#testimonials" class="nav-link" data-scroll>Stories</a></li>
-        <li><a href="#premium" class="nav-link" data-scroll>Premium</a></li>
-        <li><a href="#contact" class="nav-link" data-scroll>Contact</a></li>
+      <a href="#" class="logo">CasaVero</a>
+      <ul class="nav-links">
+        <li><a href="#">Products <span class="arr">▾</span></a></li>
+        <li><a href="#">Services <span class="arr">▾</span></a></li>
+        <li><a href="#collection">Collections</a></li>
+        <li><a href="#">Customize</a></li>
+        <li><a href="#">Blog</a></li>
       </ul>
-      <div class="nav-right">
-        <a href="#collection" class="nav-cta magnetic" data-scroll>
-          <span>EXPLORE NOW</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span>
-        </button>
-      </div>
+      <a href="#collection" class="nav-cta">SHOP NOW →</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <!-- mobile menu -->
     <div class="mobile-menu" id="mobileMenu">
-      <ul>
-        <li><a href="#collection" class="mob-link" data-scroll>Collection</a></li>
-        <li><a href="#featured" class="mob-link" data-scroll>Featured</a></li>
-        <li><a href="#testimonials" class="mob-link" data-scroll>Stories</a></li>
-        <li><a href="#premium" class="mob-link" data-scroll>Premium</a></li>
-        <li><a href="#contact" class="mob-link" data-scroll>Contact</a></li>
-      </ul>
-      <a href="#contact" class="mob-cta" data-scroll>GET A FREE CONSULTATION →</a>
+      <a href="#collection">Collections</a>
+      <a href="#">Products</a>
+      <a href="#">Services</a>
+      <a href="#">Customize</a>
+      <a href="#">Blog</a>
+      <a href="#collection" class="mob-cta">SHOP NOW →</a>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=90&auto=format&fit=crop"
-        alt="Luxury sofa" id="heroBg" />
-      <div class="hero-grain"></div>
-      <div class="hero-overlay"></div>
+  <section class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=85&auto=format&fit=crop"
+        alt="Luxury amber sofa" />
     </div>
-
+    <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-tag reveal-item">
-        <span class="tag-dot"></span>
-        <span>EST. 2018 | PREMIUM FURNITURE</span>
-      </div>
-      <h1 class="hero-title reveal-item">
-        <span class="ht-line ht-light">Spaces</span>
-        <span class="ht-line ht-italic">that breathe</span>
-        <span class="ht-line ht-outline">luxury.</span>
-      </h1>
-      <p class="hero-sub reveal-item">Handcrafted furniture that transforms interiors into art. Each piece tells a story
-        of time, texture, and mastery.</p>
-      <div class="hero-actions reveal-item">
-        <a href="#collection" class="btn-primary magnetic" data-scroll>
-          <span class="btn-text">SHOP THE COLLECTION</span>
-          <span class="btn-arrow">→</span>
-        </a>
-        <a href="#featured" class="btn-ghost" data-scroll>
-          <span>Watch Our Story</span>
-          <span class="play-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-              <polygon points="5,3 19,12 5,21" />
-            </svg>
-          </span>
-        </a>
-      </div>
+      <span class="hero-badge">Specialized in Space Creation</span>
+      <h1 class="hero-title">Create spaces that<br />last a lifetime.</h1>
     </div>
+  </section>
 
-    <!-- Floating stats -->
-    <div class="hero-stats reveal-item">
-      <div class="hstat">
-        <span class="hstat-num" data-count="1200">0</span><span class="hstat-plus">+</span>
-        <span class="hstat-label">Pieces crafted</span>
-      </div>
-      <div class="hstat-divider"></div>
-      <div class="hstat">
-        <span class="hstat-num" data-count="98">0</span><span class="hstat-plus">%</span>
-        <span class="hstat-label">Satisfaction rate</span>
-      </div>
-      <div class="hstat-divider"></div>
-      <div class="hstat">
-        <span class="hstat-num" data-count="42">0</span><span class="hstat-plus">+</span>
-        <span class="hstat-label">Countries served</span>
-      </div>
+  <!-- TAGLINE -->
+  <section class="tagline-section fade-up">
+    <div class="pill">Why From Us?</div>
+    <p class="tagline-text">
+      We are crafting amazing <span class="inline-icon">🪑</span> product
+      that <span class="inline-icon">🛋️</span> delight, constantly uplift the
+      home, office <span class="inline-icon">🪑</span> environment
+    </p>
+  </section>
+
+  <!-- LATEST COLLECTION -->
+  <section id="collection" class="collection-section">
+    <div class="col-head fade-up">
+      <h2 class="col-title">Explore latest collection</h2>
+      <p class="col-sub">Furniture that blends with your personal style</p>
     </div>
-
-    <div class="hero-scroll-hint">
-      <span>SCROLL</span>
-      <div class="scroll-line">
-        <div class="scroll-dot"></div>
+    <div class="product-cards">
+      <!-- Card 1 -->
+      <div class="product-card fade-up d1">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=200&q=80&auto=format&fit=crop"
+            alt="Royal Club Chair" />
+        </div>
+        <div class="pc-info">
+          <p class="pc-name">Royal Club Chair</p>
+          <p class="pc-sub">Sleek, durable arm chair</p>
+          <div class="pc-price">
+            <span class="p-new">₹470</span>
+            <span class="p-old">₹600</span>
+          </div>
+        </div>
+        <button class="pc-add" onclick="addToCart('Royal Club Chair', 470)">+</button>
+      </div>
+      <!-- Card 2 -->
+      <div class="product-card fade-up d2">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=200&q=80&auto=format&fit=crop"
+            alt="Windsor Armchair" />
+        </div>
+        <div class="pc-info">
+          <p class="pc-name">Windsor Armchair</p>
+          <p class="pc-sub">Stylish, accessible, and stylish armchair</p>
+          <div class="pc-price">
+            <span class="p-new">₹695</span>
+            <span class="p-old">₹845</span>
+          </div>
+        </div>
+        <button class="pc-add" onclick="addToCart('Windsor Armchair', 695)">+</button>
+      </div>
+      <!-- Card 3 -->
+      <div class="product-card fade-up d3">
+        <div class="pc-img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200&q=80&auto=format&fit=crop"
+            alt="Luxury Sofa" />
+        </div>
+        <div class="pc-info">
+          <p class="pc-name">Luxury Sofa</p>
+          <p class="pc-sub">Comfortable arm support for posture</p>
+          <div class="pc-price">
+            <span class="p-new">₹295</span>
+            <span class="p-old">₹419</span>
+          </div>
+        </div>
+        <button class="pc-add" onclick="addToCart('Luxury Sofa', 295)">+</button>
       </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-strip">
-    <div class="marquee-track">
-      <span>HANDCRAFTED EXCELLENCE</span><span class="mx-dot">✦</span>
-      <span>TIMELESS DESIGN</span><span class="mx-dot">✦</span>
-      <span>PREMIUM MATERIALS</span><span class="mx-dot">✦</span>
-      <span>BESPOKE FURNITURE</span><span class="mx-dot">✦</span>
-      <span>ARTISAN CRAFTSMANSHIP</span><span class="mx-dot">✦</span>
-      <span>HANDCRAFTED EXCELLENCE</span><span class="mx-dot">✦</span>
-      <span>TIMELESS DESIGN</span><span class="mx-dot">✦</span>
-      <span>PREMIUM MATERIALS</span><span class="mx-dot">✦</span>
-      <span>BESPOKE FURNITURE</span><span class="mx-dot">✦</span>
-      <span>ARTISAN CRAFTSMANSHIP</span><span class="mx-dot">✦</span>
-    </div>
-  </div>
-
-  <!-- WHY US -->
-  <section class="why-section">
-    <div class="container">
-      <div class="why-grid">
-        <div class="why-left reveal">
-          <div class="section-tag">WHY CasaVero?</div>
-          <h2 class="section-title">We don't just make furniture.<br /><em>We craft experiences.</em></h2>
-          <p class="why-body">Every joint, every curve, every finish is a deliberate act of artistry. Our designers
-            spend months perfecting pieces that will define your space for decades.</p>
-          <a href="#contact" class="btn-primary magnetic" data-scroll>
-            <span class="btn-text">START YOUR PROJECT</span>
-            <span class="btn-arrow">→</span>
-          </a>
-        </div>
-        <div class="why-right reveal">
-          <div class="why-cards">
-            <div class="why-card wc1">
-              <div class="wc-num">01</div>
-              <h3>Sustainable Materials</h3>
-              <p>FSC-certified wood, recycled metals, and organic fabrics sourced from responsible suppliers globally.
-              </p>
-            </div>
-            <div class="why-card wc2">
-              <div class="wc-num">02</div>
-              <h3>Master Craftsmen</h3>
-              <p>Over 30 artisans with 20+ years of experience, each piece passing through 12 quality checkpoints.</p>
-            </div>
-            <div class="why-card wc3">
-              <div class="wc-num">03</div>
-              <h3>Lifetime Warranty</h3>
-              <p>We stand behind every piece we make. Full structural warranty - because quality should last.</p>
-            </div>
-            <div class="why-card wc4">
-              <div class="wc-num">04</div>
-              <h3>Bespoke Design</h3>
-              <p>Custom dimensions, fabrics, and finishes. Your vision, our craft - delivered in 8-12 weeks.</p>
-            </div>
-          </div>
-        </div>
+  <!-- FEATURED PRODUCT -->
+  <section id="featured" class="featured-section">
+    <div class="feat-inner">
+      <div style="text-align:center;" class="fade-up">
+        <span class="feat-pill">Excellence Quality</span>
+        <h2 class="feat-title">Executive office sofa</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- COLLECTION -->
-  <section class="collection-section" id="collection">
-    <div class="container">
-      <div class="col-header reveal">
-        <div class="section-tag">OUR COLLECTION</div>
-        <div class="col-header-row">
-          <h2 class="section-title">Explore latest <em>arrivals</em></h2>
-          <div class="filter-tabs">
-            <button class="ftab active" data-filter="all">All</button>
-            <button class="ftab" data-filter="chairs">Chairs</button>
-            <button class="ftab" data-filter="sofas">Sofas</button>
-            <button class="ftab" data-filter="tables">Tables</button>
-          </div>
-        </div>
+      <div class="feat-product fade-up d1">
+        <img class="feat-img"
+          src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=900&q=85&auto=format&fit=crop"
+          alt="Executive Office Sofa" />
       </div>
-
-      <div class="products-grid" id="productsGrid">
-
-        <div class="prod-card reveal" data-cat="chairs" data-delay="0">
-          <div class="pc-visual">
-            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=85&auto=format&fit=crop"
-              alt="Royal Club Chair" />
-            <div class="pc-overlay">
-              <button class="pc-quick magnetic">Quick View</button>
-            </div>
-            <span class="pc-badge">NEW</span>
-          </div>
-          <div class="pc-body">
-            <div class="pc-meta">
-              <span class="pc-cat">Accent Chair</span>
-              <span class="pc-rating">★★★★★</span>
-            </div>
-            <h3 class="pc-name">Royal Club Chair</h3>
-            <div class="pc-footer">
-              <div class="pc-price"><span class="pnew">$470</span><span class="pold">$690</span></div>
-              <button class="pc-add-btn magnetic" onclick="addToCart(this, 'Royal Club Chair', 470)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                ADD TO CART
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="prod-card reveal" data-cat="chairs" data-delay="1">
-          <div class="pc-visual">
-            <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=85&auto=format&fit=crop"
-              alt="Windsor Armchair" />
-            <div class="pc-overlay">
-              <button class="pc-quick magnetic">Quick View</button>
-            </div>
-            <span class="pc-badge sale">SALE</span>
-          </div>
-          <div class="pc-body">
-            <div class="pc-meta">
-              <span class="pc-cat">Armchair</span>
-              <span class="pc-rating">★★★★★</span>
-            </div>
-            <h3 class="pc-name">Windsor Armchair</h3>
-            <div class="pc-footer">
-              <div class="pc-price"><span class="pnew">$695</span><span class="pold">$845</span></div>
-              <button class="pc-add-btn magnetic" onclick="addToCart(this, 'Windsor Armchair', 695)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                ADD TO CART
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="prod-card reveal" data-cat="sofas" data-delay="2">
-          <div class="pc-visual">
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=85&auto=format&fit=crop"
-              alt="Luxury Sofa" />
-            <div class="pc-overlay">
-              <button class="pc-quick magnetic">Quick View</button>
-            </div>
-          </div>
-          <div class="pc-body">
-            <div class="pc-meta">
-              <span class="pc-cat">Living Sofa</span>
-              <span class="pc-rating">★★★★☆</span>
-            </div>
-            <h3 class="pc-name">Luxury Sofa</h3>
-            <div class="pc-footer">
-              <div class="pc-price"><span class="pnew">$295</span><span class="pold">$429</span></div>
-              <button class="pc-add-btn magnetic" onclick="addToCart(this, 'Luxury Sofa', 295)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                ADD TO CART
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="prod-card reveal" data-cat="tables" data-delay="3">
-          <div class="pc-visual">
-            <img src="https://images.unsplash.com/photo-1586158291800-2665f07bba79?w=500&q=85&auto=format&fit=crop"
-              alt="Oakley Coffee Table" />
-            <div class="pc-overlay">
-              <button class="pc-quick magnetic">Quick View</button>
-            </div>
-            <span class="pc-badge">BEST SELLER</span>
-          </div>
-          <div class="pc-body">
-            <div class="pc-meta">
-              <span class="pc-cat">Coffee Table</span>
-              <span class="pc-rating">★★★★★</span>
-            </div>
-            <h3 class="pc-name">Oakley Coffee Table</h3>
-            <div class="pc-footer">
-              <div class="pc-price"><span class="pnew">$380</span><span class="pold">$520</span></div>
-              <button class="pc-add-btn magnetic" onclick="addToCart(this, 'Oakley Coffee Table', 380)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                ADD TO CART
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED -->
-  <section class="featured-section" id="featured">
-    <div class="feat-bg-text">EXECUTIVE</div>
-    <div class="container">
-      <div class="feat-grid">
-        <div class="feat-left reveal">
-          <div class="section-tag">FEATURED PIECE</div>
-          <h2 class="feat-title">Executive<br /><em>Office Sofa</em></h2>
-          <p class="feat-desc">The pinnacle of office luxury. Italian-tanned leather, hand-stitched seams, and an
-            ergonomic form that holds you perfectly through the longest sessions.</p>
-
-          <div class="feat-specs">
-            <div class="spec-item">
-              <span class="spec-label">Material</span>
-              <span class="spec-val">Full-grain Italian Leather</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Dimensions</span>
-              <span class="spec-val">220 × 85 × 90 cm</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Lead time</span>
-              <span class="spec-val">8–10 weeks</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Warranty</span>
-              <span class="spec-val">Lifetime structural</span>
-            </div>
-          </div>
-
-          <div class="feat-actions">
-            <div class="feat-price-block">
-              <span class="feat-label">Starting from</span>
-              <span class="feat-price">$1,850</span>
-            </div>
-            <a href="#contact" class="btn-primary magnetic" data-scroll>
-              <span class="btn-text">ORDER NOW</span>
-              <span class="btn-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="feat-right reveal">
-          <div class="feat-img-frame">
-            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=90&auto=format&fit=crop"
-              alt="Executive sofa" class="feat-img" id="featImg" />
-            <div class="feat-img-accent"></div>
-            <div class="feat-badge-float">
-              <span class="fbf-icon">★</span>
-              <span class="fbf-text">EDITOR'S<br />CHOICE '25</span>
-            </div>
-          </div>
+      <div class="feat-footer fade-up d2">
+        <p class="feat-desc">Stylish, functional office sofa perfect for office corner seating lounge, and long-term
+          use.</p>
+        <div class="feat-price-row">
+          <span class="feat-price">₹18565</span>
+          <a href="#" class="btn-orange" onclick="addToCart('Executive Office Sofa', 18565); return false;">VISIT SHOP
+            →</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="testimonials-section" id="testimonials">
-    <div class="container">
-      <div class="test-header reveal">
-        <div class="section-tag">CLIENT STORIES</div>
-        <h2 class="section-title">Trusted by <em>design lovers</em><br />across the globe.</h2>
-      </div>
-
-      <div class="test-carousel reveal">
-        <div class="test-track" id="testTrack">
-
-          <div class="test-slide">
-            <div class="ts-quote">"</div>
-            <p class="ts-text">CasaVero completely redefined my living room. The Royal Club Chair arrived like a
-              sculpture - the craftsmanship made our entire design team stop and stare.</p>
-            <div class="ts-author">
-              <div class="ts-av">
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&auto=format&fit=crop&facepad=3"
-                  alt="Steve Harvey" />
-              </div>
-              <div>
-                <div class="ts-name">Steve Harvey</div>
-                <div class="ts-role">Interior Designer, NY</div>
-              </div>
-              <div class="ts-stars">★★★★★</div>
+  <section id="testimonials" class="testimonials-section">
+    <span class="test-pill">Testimonials</span>
+    <h2 class="test-title fade-up">Hear from happy customers</h2>
+    <div class="test-grid">
+      <div class="test-left fade-up d1">
+        <div class="test-people" id="testPeople">
+          <div class="person active" data-idx="0">
+            <div class="person-av" style="background:#f4c577;">🧑</div>
+            <div>
+              <p class="person-name">Steve Havey</p>
+              <p class="person-role">Interior Designer</p>
             </div>
           </div>
-
-          <div class="test-slide">
-            <div class="ts-quote">"</div>
-            <p class="ts-text">I've worked with many furniture brands. None come close to the attention to detail
-              CasaVero brings. The bespoke process felt genuinely collaborative.</p>
-            <div class="ts-author">
-              <div class="ts-av">
-                <img
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop&facepad=3"
-                  alt="Christina Halen" />
-              </div>
-              <div>
-                <div class="ts-name">Christina Halen</div>
-                <div class="ts-role">Creative Director, London</div>
-              </div>
-              <div class="ts-stars">★★★★★</div>
+          <div class="person" data-idx="1">
+            <div class="person-av green" style="background:#a8d8b0;">👩</div>
+            <div>
+              <p class="person-name">Christina Halen</p>
+              <p class="person-role">Creative Director</p>
             </div>
           </div>
-
-          <div class="test-slide">
-            <div class="ts-quote">"</div>
-            <p class="ts-text">The Executive Sofa now anchors our entire office aesthetic. Clients notice it
-              immediately. Worth every penny - and the warranty support has been exceptional.</p>
-            <div class="ts-author">
-              <div class="ts-av">
-                <img
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80&auto=format&fit=crop&facepad=3"
-                  alt="Mark Robbert" />
-              </div>
-              <div>
-                <div class="ts-name">Mark Robbert</div>
-                <div class="ts-role">UX Director, Berlin</div>
-              </div>
-              <div class="ts-stars">★★★★★</div>
+          <div class="person" data-idx="2">
+            <div class="person-av red" style="background:#e0b0b0;">🧔</div>
+            <div>
+              <p class="person-name">Mark Robbert</p>
+              <p class="person-role">UX Designer</p>
             </div>
           </div>
-
+          <div class="person" data-idx="3">
+            <div class="person-av blue" style="background:#b0c8e0;">👩‍💼</div>
+            <div>
+              <p class="person-name">Jane Cooper</p>
+              <p class="person-role">Designer at Envato</p>
+            </div>
+          </div>
         </div>
-
-        <div class="test-controls">
-          <button class="tc-btn" id="testPrev" aria-label="Previous">←</button>
-          <div class="tc-dots" id="tcDots">
-            <span class="tcdot active"></span>
-            <span class="tcdot"></span>
-            <span class="tcdot"></span>
-          </div>
-          <button class="tc-btn" id="testNext" aria-label="Next">→</button>
+        <div class="test-quote" id="testQuote">
+          "Their product completely transformed my office with their elegant design and high functionality. Absolutely
+          worth every penny -the quality speaks for itself."
         </div>
       </div>
-
-      <div class="test-img-band reveal">
-        <div class="tib-item">
-          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80&auto=format&fit=crop"
-            alt="Chair" />
-          <div class="tib-chip">
-            <span class="tc-name">Arm Chair</span>
-            <span class="tc-price">$220</span>
+      <div class="test-right fade-up d2">
+        <div class="test-img-wrap">
+          <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=700&q=80&auto=format&fit=crop"
+            alt="Arm chair room" />
+          <div class="test-product-chip">
+            <span class="chip-icon">🪑</span>
+            <div>
+              <p class="chip-name">Arm Chair</p>
+              <div class="chip-price">
+                <span class="cp-new">₹220</span>
+                <span class="cp-old">₹299</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="tib-item tib-tall">
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM COLLECTION -->
+  <section id="premium" class="premium-section">
+    <h2 class="prem-title fade-up">Our premium collection</h2>
+    <div class="prem-grid">
+      <div class="prem-card fade-up d1">
+        <div class="prem-img">
           <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=400&q=80&auto=format&fit=crop"
-            alt="Harbour Chair" />
-          <div class="tib-chip">
-            <span class="tc-name">Harbour Chair</span>
-            <span class="tc-price">$540</span>
-          </div>
-        </div>
-        <div class="tib-item">
-          <img src="https://images.unsplash.com/photo-1530018352490-c6eef07fd7e0?w=400&q=80&auto=format&fit=crop"
-            alt="Side Table" />
-          <div class="tib-chip">
-            <span class="tc-name">Side Table</span>
-            <span class="tc-price">$190</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PREMIUM -->
-  <section class="premium-section" id="premium">
-    <div class="prem-bg-text">PREMIUM</div>
-    <div class="container">
-      <div class="prem-header reveal">
-        <div class="section-tag">PREMIUM COLLECTION</div>
-        <h2 class="section-title">Objects of <em>enduring</em> beauty</h2>
-      </div>
-      <div class="prem-masonry reveal">
-        <div class="pm-item pm-lg">
-          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=85&auto=format&fit=crop"
             alt="Eliott Dining Chair" />
-          <div class="pm-info">
-            <h3>Eliott Dining Chair</h3>
-            <p>Sculptural comfort in solid walnut</p>
-            <span class="pm-price">From $620</span>
-          </div>
         </div>
-        <div class="pm-item">
-          <img src="https://images.unsplash.com/photo-1586158291800-2665f07bba79?w=400&q=85&auto=format&fit=crop"
+        <p class="prem-name">Eliott Dining Chair</p>
+        <p class="prem-sub">Sleek, durable relaxing chair</p>
+      </div>
+      <div class="prem-card fade-up d2">
+        <div class="prem-img">
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80&auto=format&fit=crop&crop=center"
             alt="Oakley Coffee Table" />
-          <div class="pm-info">
-            <h3>Oakley Coffee Table</h3>
-            <p>Hand-finished marble and brass</p>
-            <span class="pm-price">From $380</span>
-          </div>
         </div>
-        <div class="pm-item">
-          <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=400&q=85&auto=format&fit=crop"
+        <p class="prem-name">Oakley Coffee Table</p>
+        <p class="prem-sub">Elegant, supportive table for coffee</p>
+      </div>
+      <div class="prem-card fade-up d1">
+        <div class="prem-img">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80&auto=format&fit=crop"
             alt="Harbour Armchair" />
-          <div class="pm-info">
-            <h3>Harbour Armchair</h3>
-            <p>Bouclé texture, beech wood frame</p>
-            <span class="pm-price">From $540</span>
-          </div>
         </div>
-        <div class="pm-item">
-          <img src="https://images.unsplash.com/photo-1530018352490-c6eef07fd7e0?w=400&q=85&auto=format&fit=crop"
+        <p class="prem-name">Harbour Armchair</p>
+        <p class="prem-sub">Ergonomic posture, ultimate comfort</p>
+      </div>
+      <div class="prem-card fade-up d2">
+        <div class="prem-img">
+          <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=400&q=80&auto=format&fit=crop"
             alt="Sofa Side Table" />
-          <div class="pm-info">
-            <h3>Sofa Side Table</h3>
-            <p>Minimal blackened steel legs</p>
-            <span class="pm-price">From $190</span>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONSULTATION CTA BANNER -->
-  <section class="cta-banner">
-    <div class="cta-banner-bg">
-      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80&auto=format&fit=crop" alt="bg" />
-      <div class="cta-overlay"></div>
-    </div>
-    <div class="container">
-      <div class="cta-inner reveal">
-        <div class="cta-text-block">
-          <span class="section-tag light">LIMITED OFFER</span>
-          <h2 class="cta-title">Get a FREE<br />Design Consultation</h2>
-          <p>Work with our in-house designers to create your perfect space. No commitment. Just ideas.</p>
-        </div>
-        <a href="#contact" class="btn-gold magnetic" data-scroll>
-          <span>CLAIM FREE CONSULTATION</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-left reveal">
-          <div class="section-tag">GET IN TOUCH</div>
-          <h2 class="section-title">Let's design your<br /><em>perfect space.</em></h2>
-          <p class="contact-sub">Whether you're furnishing a studio apartment or a luxury penthouse - we're here. Fill
-            in the form and our team will respond within 24 hours.</p>
-
-          <div class="contact-info">
-            <div class="ci-item">
-              <span class="ci-icon">✉</span>
-              <span>contact@casavero.com</span>
-            </div>
-            <div class="ci-item">
-              <span class="ci-icon">✆</span>
-              <span>+1 (800) 284-5678</span>
-            </div>
-            <div class="ci-item">
-              <span class="ci-icon">◎</span>
-              <span>New York · London · Mumbai</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-right reveal">
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fname">First Name</label>
-                <input type="text" id="fname" name="fname" placeholder="e.g. Sarah" required />
-                <span class="field-err" id="fnameErr"></span>
-              </div>
-              <div class="form-group">
-                <label for="lname">Last Name</label>
-                <input type="text" id="lname" name="lname" placeholder="e.g. Johnson" required />
-                <span class="field-err" id="lnameErr"></span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="sarah@example.com" required />
-              <span class="field-err" id="emailErr"></span>
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone (optional)</label>
-              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
-            </div>
-            <div class="form-group">
-              <label for="interest">I'm interested in</label>
-              <select id="interest" name="interest" required>
-                <option value="" disabled selected>Select a category</option>
-                <option value="chairs">Chairs & Seating</option>
-                <option value="sofas">Sofas & Lounges</option>
-                <option value="tables">Tables & Storage</option>
-                <option value="bespoke">Bespoke / Custom</option>
-                <option value="consultation">Free Consultation</option>
-              </select>
-              <span class="field-err" id="interestErr"></span>
-            </div>
-            <div class="form-group">
-              <label for="message">Your Message</label>
-              <textarea id="message" name="message" rows="4"
-                placeholder="Tell us about your project, space, or any questions..." required></textarea>
-              <span class="field-err" id="messageErr"></span>
-            </div>
-            <div class="form-check">
-              <input type="checkbox" id="consent" name="consent" required />
-              <label for="consent">I agree to receive updates and design inspiration from CasaVero. No spam -
-                ever.</label>
-            </div>
-            <button type="submit" class="btn-submit magnetic" id="submitBtn">
-              <span id="submitText">SEND MESSAGE →</span>
-              <span id="submitSpinner" class="spinner hidden"></span>
-            </button>
-            <div class="form-success hidden" id="formSuccess">
-              <span class="fs-icon">✓</span>
-              <div>
-                <strong>Message sent!</strong>
-                <p>We'll be in touch within 24 hours.</p>
-              </div>
-            </div>
-          </form>
-        </div>
+        <p class="prem-name">Sofa Side Table</p>
+        <p class="prem-sub">Stylish, accessible for everyone</p>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer id="footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="ft-brand">
-          <div class="ft-logo">
-            <span class="ft-logo-icon">✦</span>
-            <span>CasaVero</span>
-          </div>
-          <p class="ft-tagline">Crafting spaces that breathe<br />luxury since 2018.</p>
-          <div class="ft-social">
-            <a href="#" aria-label="Instagram" class="ft-soc-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
-                <rect x="2" y="2" width="20" height="20" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-              </svg>
-            </a>
-            <a href="#" aria-label="Pinterest" class="ft-soc-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
-                <path
-                  d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.136-1.867 3.136-4.563 0-2.386-1.716-4.054-4.165-4.054-2.837 0-4.5 2.128-4.5 4.328 0 .857.33 1.775.741 2.276a.3.3 0 01.069.284c-.076.315-.245 1 -.277 1.134-.044.183-.146.222-.336.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
-              </svg>
-            </a>
-            <a href="#" aria-label="LinkedIn" class="ft-soc-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
-                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-          </div>
+  <footer>
+    <div class="footer-top">
+      <!-- Left: logo + columns -->
+      <div>
+        <div class="footer-logo">
+          <span class="f-logo-icon">🛋️</span>
+          <span class="f-logo-name">CasaVero</span>
         </div>
-
-        <div class="ft-links-grid">
-          <div class="ft-col">
+        <div class="footer-cols-row">
+          <div class="footer-col">
             <h4>Discover</h4>
             <ul>
-              <li><a href="#collection" data-scroll>Shop All</a></li>
+              <li><a href="#">Shop</a></li>
+              <li><a href="#">Inspiration</a></li>
               <li><a href="#">New Arrivals</a></li>
               <li><a href="#">Best Sellers</a></li>
-              <li><a href="#">Sale</a></li>
             </ul>
           </div>
-          <div class="ft-col">
+          <div class="footer-col">
             <h4>Company</h4>
             <ul>
               <li><a href="#">About Us</a></li>
-              <li><a href="#">Our Craftsmen</a></li>
-              <li><a href="#">Sustainability</a></li>
-              <li><a href="#">Press</a></li>
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Services</a></li>
             </ul>
           </div>
-          <div class="ft-col">
+          <div class="footer-col">
             <h4>Support</h4>
             <ul>
-              <li><a href="#contact" data-scroll>Contact Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
               <li><a href="#">Shipping & Returns</a></li>
-              <li><a href="#">Care Guide</a></li>
-              <li><a href="#">Warranty</a></li>
+              <li><a href="#">Assembly Guides</a></li>
             </ul>
           </div>
         </div>
       </div>
-
-      <div class="footer-newsletter">
-        <p>Subscribe to <strong>insider updates</strong> - new collections, design tips, and exclusive offers.</p>
-        <form class="fn-form" id="footerNewsletterForm" novalidate>
-          <input type="email" placeholder="Your email address" id="fnEmail" required />
-          <button type="submit" class="magnetic">SUBSCRIBE →</button>
-        </form>
-        <span class="fn-note">No spam. Unsubscribe anytime. Your data stays private.</span>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2025 CasaVero Studio. All rights reserved.</span>
-        <div class="fb-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Cookie Settings</a>
+      <!-- Right -->
+      <div class="footer-right-col">
+        <p class="footer-partner-text">Partnering with brands like IKEA, West Elm, and Ashley to shape timeless
+          aesthetics.</p>
+        <div class="footer-copyright">
+          ©CasaVero 25<br />
+          <span>All rights reserved</span>
         </div>
+        <div class="footer-social">
+          <a href="#">Dribble</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Awwwards</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <div class="footer-sofa-wrap">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=260&q=80&auto=format&fit=crop"
+          alt="Orange sofa" />
+        <div class="footer-sofa-text">
+          <p><strong>Find out<br />how to style<br />furnitures</strong></p>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <p>Be a member get insider updates, expert design tips, and exclusive deals</p>
+        <form class="nl-form" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="ENTER YOUR EMAIL" required />
+          <button type="submit">SUBSCRIBE</button>
+        </form>
       </div>
     </div>
   </footer>
 
-  <!-- CART DRAWER -->
-  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
-  <div class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <h3>YOUR CART</h3>
-      <button class="cart-close" onclick="toggleCart()">✕</button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <div class="cart-empty" id="cartEmpty">
-        <span>🛋️</span>
-        <p>Your cart is empty.</p>
-        <a href="#collection" onclick="toggleCart()" data-scroll>Browse Collection →</a>
-      </div>
-    </div>
-    <div class="cart-footer" id="cartFooter" style="display:none">
-      <div class="cart-total">
-        <span>TOTAL</span>
-        <span id="cartTotal">$0</span>
-      </div>
-      <button class="btn-primary btn-full magnetic" onclick="handleCheckout()">
-        <span>PROCEED TO CHECKOUT →</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- CART TRIGGER -->
-  <button class="cart-fab magnetic" id="cartFab" onclick="toggleCart()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
-      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M16 10a4 4 0 01-8 0" />
-    </svg>
-    <span class="cart-count hidden" id="cartCount">0</span>
+  <!-- CART FLOATING BUTTON -->
+  <button id="cartFab" onclick="toggleCart()" style="
+  position:fixed; bottom:2rem; right:2rem; z-index:150;
+  width:52px; height:52px; border-radius:50%;
+  background:var(--orange); color:#fff; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px rgba(232,96,10,0.4);
+  font-size:1.2rem; transition:transform 0.2s, background 0.2s;
+" aria-label="Cart">
+    🛒
+    <span id="cartCount" style="
+    position:absolute; top:-4px; right:-4px;
+    width:20px; height:20px; border-radius:50%;
+    background:#1C1209; color:#fff; font-size:0.65rem;
+    font-weight:700; display:none; align-items:center; justify-content:center;
+    font-family:'DM Sans',sans-serif;
+  ">0</span>
   </button>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <!-- QUICK VIEW MODAL -->
-  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
-  <div class="quick-modal" id="quickModal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="qm-inner" id="qmInner"></div>
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCart()" style="
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:300;
+"></div>
+  <div id="cartDrawer" style="
+  position:fixed; top:0; right:-420px; width:min(420px,100vw); height:100vh;
+  background:#fff; z-index:301; display:flex; flex-direction:column;
+  transition:right 0.4s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:-4px 0 40px rgba(0,0,0,0.1);
+">
+    <div
+      style="padding:1.5rem; border-bottom:1px solid var(--border2); display:flex; align-items:center; justify-content:space-between;">
+      <h3 style="font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;">Your Cart</h3>
+      <button onclick="toggleCart()"
+        style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-light);">✕</button>
+    </div>
+    <div id="cartItems" style="flex:1; overflow-y:auto; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+    </div>
+    <div id="cartFooter" style="display:none; padding:1.5rem; border-top:1px solid var(--border2);">
+      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:600;">
+        <span style="font-size:0.8rem;letter-spacing:0.06em;">TOTAL</span>
+        <span id="cartTotal" style="font-family:'Fraunces',serif;font-size:1.2rem;">₹0</span>
+      </div>
+      <button onclick="alert('Checkout coming soon!')" style="
+      width:100%; background:var(--orange); color:#fff; border:none; cursor:pointer;
+      padding:0.9rem; border-radius:50px; font-size:0.8rem; font-weight:600;
+      letter-spacing:0.07em; transition:background 0.2s;
+    ">PROCEED TO CHECKOUT →</button>
+    </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <!-- TOAST -->
+  <div id="toast" style="
+  position:fixed; bottom:6rem; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--dark); color:#fff; padding:0.65rem 1.5rem;
+  border-radius:50px; font-size:0.78rem; font-weight:500;
+  opacity:0; pointer-events:none; z-index:400;
+  transition:opacity 0.3s, transform 0.3s; white-space:nowrap;
+"></div>
+
+  <script>
+    /* ── Hamburger ─────────────────────── */
+    document.getElementById('hamburger').addEventListener('click', function () {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    /* ── Scroll fade-up ─────────────────── */
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    /* ── Testimonials ───────────────────── */
+    const quotes = [
+      '"Their product completely transformed my office with elegant design and high functionality. Absolutely worth every penny."',
+      '"The quality exceeded all expectations. Delivery was prompt and the assembly guide made setup effortless."',
+      '"Their product completely transformed my office with their elegant design and high functionality. I recommend it to everyone."',
+      '"Stunning pieces that look even better in person. The craftsmanship is unmatched at this price point."'
+    ];
+    document.querySelectorAll('.person').forEach(p => {
+      p.addEventListener('click', function () {
+        document.querySelectorAll('.person').forEach(x => x.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('testQuote').textContent = quotes[this.dataset.idx];
+      });
+    });
+
+    /* ── Cart ───────────────────────────── */
+    let cart = [];
+    let cartOpen = false;
+
+    function toggleCart() {
+      cartOpen = !cartOpen;
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      drawer.style.right = cartOpen ? '0' : '-420px';
+      overlay.style.display = cartOpen ? 'block' : 'none';
+      document.body.style.overflow = cartOpen ? 'hidden' : '';
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) { existing.qty++; }
+      else { cart.push({ name, price, qty: 1 }); }
+      renderCart();
+      showToast('Added to cart: ' + name);
+    }
+
+    function removeFromCart(name) {
+      cart = cart.filter(i => i.name !== name);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const footer = document.getElementById('cartFooter');
+      const count = document.getElementById('cartCount');
+      const fab = document.getElementById('cartFab');
+      const totalEl = document.getElementById('cartTotal');
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+
+      count.textContent = totalQty;
+      count.style.display = totalQty > 0 ? 'flex' : 'none';
+      totalEl.textContent = '₹' + total.toFixed(2);
+      footer.style.display = cart.length ? 'block' : 'none';
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:3rem 1rem;color:var(--text-light);"><div style="font-size:2.5rem;margin-bottom:1rem;">🛋️</div><p>Your cart is empty</p></div>';
+        return;
+      }
+      container.innerHTML = cart.map(i => `
+      <div style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border2);border-radius:var(--r);">
+        <div style="font-size:1.5rem;">🪑</div>
+        <div style="flex:1;">
+          <p style="font-size:0.85rem;font-weight:600;">₹{i.name}</p>
+          <p style="font-size:0.78rem;color:var(--text-light);">₹₹{i.price} × ₹{i.qty}</p>
+        </div>
+        <button onclick="removeFromCart('₹{i.name}')" style="background:none;border:none;cursor:pointer;color:var(--text-light);font-size:1rem;">✕</button>
+      </div>
+    `).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = '1';
+      t.style.transform = 'translateX(-50%) translateY(0)';
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateX(-50%) translateY(20px)';
+      }, 2200);
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast('Subscribed successfully!');
+      e.target.reset();
+    }
+
+    /* ── Nav scrolled state ─────────────── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').style.boxShadow =
+        window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+    }, { passive: true });
+
+    /* ── Cart fab hover ─────────────────── */
+    const fab = document.getElementById('cartFab');
+    fab.addEventListener('mouseenter', () => fab.style.transform = 'scale(1.08)');
+    fab.addEventListener('mouseleave', () => fab.style.transform = 'scale(1)');
+
+    renderCart();
+  </script>
 </body>
 
 </html>
